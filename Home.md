@@ -8,3 +8,11 @@ This wiki hosts some content that describes Pascal language (or FPC compiler beh
 For now:
 
 - [[What are range and overflow checks (and errors) in Pascal|What are range and overflow checks (and errors) in Pascal]]
+
+Disclaimer: I use Object Pascal a lot (for my projects, like [Castle Game Engine](https://castle-engine.sourceforge.io/) and numerous game created with it like [Escape from the Universe](http://cat-astrophe-games.com/), and tools like [PasDoc](https://github.com/pasdoc/pasdoc/wiki)). I like to talk and write about it. But I make mistakes, and I'm certain that I make them a lot! If you read my stuff, 
+
+* please submit any bugs [as issues](https://github.com/michaliskambi/modern-pascal-introduction/issues) 
+* or even [submit corrections as pull requests](https://github.com/michaliskambi/modern-pascal-introduction/pulls).
+* And if you like what I'm doing, [please support me on Patreon](https://www.patreon.com/castleengine) !
+
+Thanks!

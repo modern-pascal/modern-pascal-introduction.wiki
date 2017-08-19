@@ -1,4 +1,3 @@
-(I originally wrote this as an answer to forum question here: http://forum.lazarus.freepascal.org/index.php?topic=37980 .)
 
 When passing a parameter `A` to a function / procedure / method, you can declare how it is passed:
 
@@ -17,7 +16,7 @@ Various ways to pass the parameter determine:
 
 The full explanation of this may get a little complicated if you consider all the possible things that TSomeData may be (simple integer/float/enum, a class, a record, an AnsiString...), I tried to keep my answer below simple :) More information e.g. in FPC docs on https://www.freepascal.org/docs-html/current/ref/refse91.html
 
-##  Passing the value (copy the value being passed to the procedure):
+##  Passing the value (copy the value being passed to the procedure)
 
 ```pascal
 procedure DoSomething(A: TSomeData);
@@ -49,7 +48,7 @@ Note that if `TSomeData` is a class (like TObject, TStringList...) then we're on
 
 As far as efficiency, the compiler must create a copy of the value. So this is not efficient for larger TSomeData (when TSomeData is something larger than a pointer) -- well, unless you really wanted to create a copy, to be able to modify it locally inside DoSomething.
 
-## Passing by a pointer to the variable:
+## Passing by a pointer to the variable
 
 ```pascal
 procedure DoSomething(var A: TSomeData);
@@ -75,7 +74,7 @@ end.
 
 So this is very efficient (only a pointer is passed, regardless of what TSomeData is). Whether you want it -- depends on what you wanted to achieve.
 
-## Constant parameter (cannot modify it inside the procedure, doesn't matter how it's internally passed):
+## Constant parameter (cannot modify it inside the procedure, doesn't matter how it's internally passed)
 
 ```pascal
 procedure DoSomething(const A: TSomeData);
@@ -85,7 +84,7 @@ In this case, you cannot change A inside DoSomething.
 
 It is efficient, and the compiler decides whether internally a pointer to TSomeData is passed, or a just a copy of TSomeData is made. In this sense, the compiler internally decides between doing something like option 1. (copying the value, which makes sense if it's something smaller than the pointer) or 2. (passing the pointer to the value). But what you can do with A differs from both option 1. and option 2. (as now you cannot modify "A" at all inside DoSomething).
 
-## Out parameter, that *must* be set inside the procedure implementation:
+## Out parameter, that *must* be set inside the procedure implementation
 
 ```pascal
 procedure DoSomething(out A: TSomeData);
@@ -97,10 +96,12 @@ It *may* make the parameter passed differently, but in practice it is always pas
 
 Note that in case of a single parameter to the procedure, it's usually more comfortable to just define it as a function: `function DoSomething: TSomeData;`. But using `out` is useful if you want to return two or more values.
 
-## Constant parameter that must be passed by a pointer:
+## Constant parameter that must be passed by a pointer
 
 ```pascal
 procedure DoSomething(constref A: TSomeData);
 ```
 
 `constref A` is like `const A`, but forces the compiler to pass a pointer to A internally. This is usually not needed (using "const" leaves compiler more flexibility, and is usually as good for you). This is as efficient as option 2., `var A`.
+
+(I originally wrote this text as an answer to forum question here: http://forum.lazarus.freepascal.org/index.php?topic=37980 .)

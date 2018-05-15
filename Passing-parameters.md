@@ -94,7 +94,7 @@ procedure DoSomething(out A: TSomeData);
 
 It *may* make the parameter passed differently, but in practice it is always passed internally using a pointer.  So this is as efficient as option 2., `var A`.
 
-Note that in case of a single parameter to the procedure, it's usually more comfortable to just define it as a function: `function DoSomething: TSomeData;`. But using `out` is useful if you want to return two or more values.
+Note that if a procedure has only a single `out` parameter, then it's usually more comfortable to just define it as a function: `function DoSomething: TSomeData;`. Using `out` is more useful if you want to return two or more things.
 
 ## Constant parameter that must be passed by a pointer
 

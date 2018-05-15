@@ -44,9 +44,28 @@ What will actually *happen* if these errors occur in release mode?
 
 - An (unchecked) range error, when you access something outside the array bounds, is even more nasty. You are reading outside of the memory than you're supposed to. 
     1. Maybe *you're reading a memory currently allocated but unused*, holding garbage (random garbage, that may even change from program execution to execution). 
-    2. Maybe *you're reading a memory currently allocated and used* by another of your variables. So you read or write an unrelated, "innocent" variable, treating it's memory (or part of it's memory) as a different type. This can lead to many nasty bugs later. And it can be used as a security hole in special cases: an attacker can deliberately cause this error to read some adjacent memory location (e.g. containing user's saved passing).
+    2. Maybe *you're reading a memory currently allocated and used* by another of your variables. So you read or write an unrelated, "innocent" variable, treating it's memory (or part of it's memory) as a different type. This can lead to many nasty bugs later. And it can be used as a security hole in special cases: an attacker can deliberately cause this error to read some adjacent memory location (e.g. containing user's saved password).
     3. Maybe *you're reading outside of the allocated memory*. In this case you get SEGFAULT (a Unix name for Pascal's EAccessViolation exception).
 
     Note that by *"allocated"* above I mean *"allocated from the OS"*, using e.g. `malloc` from libc on Unix. This does not mean that it's actually allocated by a Pascal routine (like `GetMem` or just by creating an instance of some class). The Pascal memory manager often has a pool of memory allocated from the OS, and only a subset of this pool is currently *used*. That's why above we have an extra case when the memory is *allocated but unused*.
 
-To summarize: *you have to write your code such that it never causes an overflow or range check error*. These mistakes cause clear exceptions in "debug" mode to help you with this (so that these errors don't go unnoticed). So you have to find in code what and why causes an overflow or range check error, and properly secure from it.
+To summarize: **you should write your code such that it never causes an overflow or range check error**. These mistakes cause clear exceptions in "debug" mode to help you with this (so that these errors don't go unnoticed). So you have to find in code what and why causes an overflow or range check error, and properly secure from it.
+
+**Only in rare cases (when you want an addition to "wrap" around), it may be acceptable to turn off these checks**. Disable them only for as-small-as-possible piece of code. You can do it e.g. like this:
+
+```pascal
+{$ifopt R+} {$define WAS_DEFINED_R} {$endif}
+{$ifopt Q+} {$define WAS_DEFINED_Q} {$endif}
+{$R-}
+{$Q-}
+
+A := A + 500; // let this addition wrap around the A range
+
+{$ifdef WAS_DEFINED_R} {$R+} {$endif}
+{$ifdef WAS_DEFINED_Q} {$Q+} {$endif}
+// cleanup symbols
+{$undef WAS_DEFINED_R}
+{$undef WAS_DEFINED_Q}
+```
+
+In FPC, you could do this a little easier by [{$push}](https://www.freepascal.org/docs-html/prog/progsu63.html#x70-690001.2.63) and [{$pop}](https://www.freepascal.org/docs-html/prog/progsu62.html#x69-680001.2.62) compiler directives.

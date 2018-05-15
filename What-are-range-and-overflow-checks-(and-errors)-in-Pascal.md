@@ -69,3 +69,5 @@ A := A + 500; // let this addition wrap around the A range
 ```
 
 In FPC, you could do this a little easier by [{$push}](https://www.freepascal.org/docs-html/prog/progsu63.html#x70-690001.2.63) and [{$pop}](https://www.freepascal.org/docs-html/prog/progsu62.html#x69-680001.2.62) compiler directives.
+
+In [Castle Game Engine](https://castle-engine.io/), do [{$include norqcheckbegin.inc}](https://github.com/castle-engine/castle-engine/blob/master/src/base/norqcheckbegin.inc) and [{$include norqcheckend.inc}](https://github.com/castle-engine/castle-engine/blob/master/src/base/norqcheckend.inc) for this purpose.

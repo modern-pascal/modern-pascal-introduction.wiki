@@ -2,7 +2,12 @@ Various classes in [Castle Game Engine](https://castle-engine.io/) have properti
 
 # Why Using Records?
 
-We like record types for some use-cases -- assignment of records copies the value (not a reference/pointer to it), records have a clear layout in memory (e.g. you can pass `TVector3` directly and reliably to an external library like OpenGL), an array of records is a one tight block in memory (which is good for cache, in case you e.g. want to sum all the vectors). Do not take this as an advise to use records for everything (in most cases, designing your API using classes should be your first choice; classes have a clearly defined constructors, destructors, virtual methods...). But there are valid reasons for using records for stuff like vectors.
+We like record types for some reasons:
+- assignment of records copies the value (not a reference/pointer to it), 
+- records have a clear layout in memory (e.g. you can pass `TVector3` directly and reliably to an external library like OpenGL), 
+- an array of records is a one tight block in memory (which is good for cache, in case you e.g. want to sum all the vectors).
+
+Do *not* take this as an advise to use records for everything. In fact, in most cases, designing your API using classes (not records) should be your first choice. Classes have a clearly defined constructors, destructors, virtual methods..., and these features are really helpful to properly manage the memory of complicated interconnected structures. But there are valid reasons for using records for some stuff -- like vectors in a game engine.
 
 # How To Modify Record Properties
 

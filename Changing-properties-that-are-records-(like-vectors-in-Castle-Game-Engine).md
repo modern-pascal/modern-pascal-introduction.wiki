@@ -54,9 +54,9 @@ Depending on the definition of `TCastleScene.Translation`, this could lead to va
 
 2. If `Translation` is a property with a direct field to read (`property Translation read FTranslation write SetTranslation`), it *modifies the underlying field but without calling the SetTranslation method*.
 
-    It's equivalent to `MyScene.FTranslation.X := MyScene.FTranslation.X + 10;`, i.e. you just modify the field, bypassing the setter. This can lead to various surprising consequences. E.g. in case of `TCastleScene.Translation`, it means that physics engine will not be notified about the change, and `TCastleScene.WorldTransform` will albo not be updated.
+    It's equivalent to `MyScene.FTranslation.X := MyScene.FTranslation.X + 10;`, i.e. you just modify the field, bypassing the setter. This can lead to various surprising consequences. E.g. in case of `TCastleScene.Translation`, it means that physics engine will not be notified about the change, and `TCastleScene.WorldTransform` will also not be updated.
 
-3. Only when `Translation` is a simple field (`Translation: TVector3`), it will work as expected. There is no getter or setter method in this case, of course.
+3. Only when `Translation` is a simple field (`Translation: TVector3`, not a property), it will work as expected. There is no getter or setter method in this case, of course.
 
 In each CGE release, the definition of `TCastleScene.Translation` may change. In fact it already happened (in CGE <= 6.4, we had 1st case, `read GetTranslation`; in CGE >= 6.5, we have 2nd case, `read FTranslation`). These changes are sometimes necessary (sometimes we introduce a "getter" method when the underlying implementation changes, and a getter is needed e.g. to get a value from internal instance of something, or to cache some calculations; sometimes you remove a "getter" method when the underlying implementation no longer needs it, and you want to optimize reading this property).
 

@@ -39,7 +39,9 @@ end;
 // ALL THESE LINES ARE EQUIVALENT, AND INCORRECT! THEY DON'T DO WHAT YOU EXPECT.
 MyScene.Translation.X := MyScene.Translation.X + 10;
 MyScene.Translation[0] := MyScene.Translation[0] + 10;
-MyScene.Translation.Data[0] := MyScene.Translation.Data[0] + 10;
+
+// This line is (fortunately) a compiler error:
+// MyScene.Translation.Data[0] := MyScene.Translation.Data[0] + 10; 
 ```
 
 Depending on the definition of `TCastleScene.Translation`, this could lead to various behaviors:

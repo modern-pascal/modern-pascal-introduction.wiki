@@ -2,7 +2,7 @@
 
 Various classes have properties of record types. On this page we use, as an example, the [TCastleTransform.Translation](https://castle-engine.io/apidoc/html/CastleTransform.TCastleTransform.html#Translation) property, of type `TVector3`. This is a very often used property, it moves an object (3D or 2D, of `TCastleTransform` or `TCastleScene` class).
 
-# Why Using Records?
+# Why Use Records (in some cases)?
 
 We like record types for some reasons:
 - simple assignment of records (`A := B`) copies the value (not a reference/pointer to it), and is fast,
@@ -31,7 +31,7 @@ begin
 end;
 ```
 
-# How To NOT Modify Record Properties
+# How To NEVER Modify Record Properties (because it may fail in non-obvious ways)
 
 *Never* modify the record properties like this:
 

@@ -1,3 +1,5 @@
+(See also: https://github.com/castle-engine/castle-engine/wiki/Coding-Traps )
+
 [Castle Game Engine](https://castle-engine.io/) defines various record types. For example [TVector3](https://castle-engine.io/apidoc/html/CastleVectorsInternalSingle.TGenericVector3.html) (and other `TVectorXxx`), `TMatrixXxx`, `TCastleColor` and `TCastleColorRGB` (colors are actually just aliases to `TVector3` or `TVector4`).
 
 Various classes have properties of record types. On this page we use, as an example, the [TCastleTransform.Translation](https://castle-engine.io/apidoc/html/CastleTransform.TCastleTransform.html#Translation) property, of type `TVector3`. This is a very often used property, it moves an object (3D or 2D, of `TCastleTransform` or `TCastleScene` class).

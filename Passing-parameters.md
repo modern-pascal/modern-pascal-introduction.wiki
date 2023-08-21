@@ -84,6 +84,16 @@ In this case, you cannot change A inside DoSomething.
 
 It is efficient, and the compiler decides whether internally a pointer to TSomeData is passed, or a just a copy of TSomeData is made. In this sense, the compiler internally decides between doing something like option 1. (copying the value, which makes sense if it's something smaller than the pointer) or 2. (passing the pointer to the value). But what you can do with A differs from both option 1. and option 2. (as now you cannot modify "A" at all inside DoSomething).
 
+Some examples when it is more efficient:
+
+- Passing a reference-counted type (like `AnsiString` or `UnicodeString`) using `const` is more efficient, because it avoids incrementing/decrementing internal reference-count.
+
+- Passing a larger record, that size > pointer size using `const` is more efficient, because less data needs to be copied. E.g. CGE `TVector3` (record) is 12 bytes (3 floats). Passing it using `const` is a bit more efficient, because it means only 8 bytes (on 64-bit CPUs) or 4 bytes (or 32-bit CPUs) need to be copied. The difference is even more drastic if you think about CGE `TMatrix4` (16 floats, so 16*4 = 64 bytes) type.
+
+- Passing a method callback (`procedure (...) of object`) is also more efficient. Internally a method callback size is 2 * pointer. Passing it using `const` means that we copy `SizeOf(Pointer)` bytes, not `2 * SizeOf(Pointer)` bytes.
+
+Note that all these performance savings are typically extremely tiny. Unless we consider some really special routine which "bottleneck", the practical speed difference between `const` and not-`const` is probably unmeasurably small. Still, the additional benefit is the compiler check: you cannot modify a `const` parameter by accident. This is useful, naturally when you really didn't indent to modify it.
+
 ## Out parameter, that *must* be set inside the procedure implementation
 
 ```pascal

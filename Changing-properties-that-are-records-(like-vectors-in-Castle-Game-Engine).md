@@ -78,7 +78,7 @@ Depending on the definition of `TCastleScene.Translation`, the `MyScene.Translat
 
     That's because it's equivalent to `MyScene.GetTranslation.AlternativeNameForX := MyScene.GetTranslation.AlternativeNameForX + 10;`, i.e. you just modify the value of a temporary record returned by a method.
 
-    As a solace, note that C# has the same trap.
+    Note that C# structures have the same trap.
 
 2. If `Translation` is a property with a direct field to read (`property Translation read FTranslation write SetTranslation`), it *modifies the underlying field but without calling the SetTranslation method*.
 

@@ -8,9 +8,9 @@ This entire page applies equally to both Delphi or FPC (just as most CGE and Mic
 
 ## What does Obj.Free do
 
-See https://castle-engine.io/modern_pascal#_how_to_free .
-
 `Obj.Free` calls the destructor, only if `Obj` is not `nil`.
+
+See https://castle-engine.io/modern_pascal#_how_to_free .
 
 Note that `Obj.Free` doesn't set `Obj` to `nil`. It cannot -- it doesn't even have the address of variable `Obj`. And it can be used in contexts like `Foo.SomeFunctionThatReturnsObject(SomeParam).Free` where such variable doesn't exist.
 

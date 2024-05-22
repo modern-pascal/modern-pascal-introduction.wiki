@@ -44,7 +44,7 @@ begin
 end;
 ```
 
-On the other hand, Delphi decided that `ButtonClick`, without `@`, is already a valid "address of `ButtonClick`". In effect, this line will fail to compile:
+On the other hand, Delphi decided that `ButtonClick`, without `@`, is already a valid "address of ``ButtonClick``". In effect, this line will fail to compile:
 
 ```delphi
 OnClick := @ButtonClick; // this is only OK in FPC ObjFpc
@@ -60,7 +60,7 @@ OnClick := ButtonClick; // this is only OK in Delphi or FPC Delphi mode
 
 Why this difference? 
 
-- FPC ObjFpc approach is helpful to make some expressions unambiguous.  E.g. what does it mean `if OnMyEvent = MyFunction then ...`, when events are defined as `function: Integer` -> does this compare assigned events, or calls them? It gets even more complicated when the function returns the address of another function (like `function: TNotifyEvent`). In FPC ObjFpc mode, such expressions are simple to understand, because "without `@`, you cannot take address of a procedure, so the above calls the `MyFunction`".
+- FPC ObjFpc approach is helpful to make some expressions unambiguous.  E.g. what does it mean `if OnMyEvent = MyFunction then ...`, when events are defined as `function: Integer` -> does this compare assigned events, or calls them? It gets even more complicated when the function returns the address of another function (like ``function: TNotifyEvent``). In FPC ObjFpc mode, such expressions are simple to understand, because "without `@`, you cannot take address of a procedure, so the above calls the ``MyFunction``".
 
 - From what I know, the advantage of "Delphi syntax" is just brevity. You can forget about `@`, and *most* expressions are obvious to the compiler, i.e. it can tell when you want to call a function, and when to take a function address.
 

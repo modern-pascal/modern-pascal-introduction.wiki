@@ -96,7 +96,7 @@ What does it do, if `X` and `Y` are procedural variables? In Delphi mode (`{$mod
 
 Proof: https://github.com/michaliskambi/modern-pascal-introduction/blob/master/code-samples/delphi_and_fpc_differences/compare_function_pointers.dpr[compare_function_pointers.dpr]. It's a valid Pascal program, for both FPC and Delphi. Yet the `if X = Y then` does something different.
 
-To be sure you compare function pointers, you add address operator, like
+To be sure you compare function pointers in Delphi, you can add address operator, like
 
 ```delphi
 if @X = @Y then ...
@@ -118,7 +118,7 @@ which is nonsense in normal circumstances (for other types, e.g. when X is integ
 
 which is also nonsense in normal circumstances --- `@X` is usually a temporary result, not l-value, how can you assign something to it?
 
-In ObjFpc mode, it's all more consistent. X and `@` behave the same as for other types. The only new rule is _"when you call a procedural variable holding a parameterless function, you do it like in C --- you add `()`"_. This means that calling X doesn't look "Pascalish", as you have to add parenthesis:
+In ObjFpc mode, it's all more consistent. `X` and `@` behave the same as for other types. The only new rule is _"when you call a procedural variable holding a parameterless function, you do it like in C --- you add `()`"_. This means that calling X doesn't look "Pascalish", as you have to add parenthesis:
 
 ```delphi
 X()

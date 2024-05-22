@@ -94,7 +94,7 @@ if X = Y then ...
 
 What does it do, if `X` and `Y` are procedural variables? In Delphi mode (`{$mode delphi}` in FPC or in actual Delphi), this is a tricky question. It stems from the fact that in Pascal, you call parameterless function without parenthesis, i.e. without trailing `()`. If `X` and `Y` point to parameterless function returning e.g. integers, `if X = Y then` will actually call them and compare results. Only in other cases, function pointers will be actually compared.
 
-TODO: I had a testcase to prove above, restore it here. `compare_function_ptrs.lpr`.
+Proof: https://github.com/michaliskambi/modern-pascal-introduction/blob/master/code-samples/delphi_and_fpc_differences/compare_function_pointers.dpr[compare_function_pointers.dpr]. It's a valid Pascal program, for both FPC and Delphi. Yet the `if X = Y then` does something different.
 
 To be sure you compare function pointers, you add address operator, like
 

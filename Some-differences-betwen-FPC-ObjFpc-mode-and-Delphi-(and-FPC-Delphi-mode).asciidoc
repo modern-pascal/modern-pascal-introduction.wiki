@@ -278,7 +278,7 @@ The catch is: actually you can use `MyRecords[1].A` also in ObjFPC mode. It will
 
 Morale: do not omit the `^` operator. Or pay attention to your mode: both ObjFPC and Delphi have a different idea when you can omit it and how it's interpreted.
 
-Note: Later Delphi actually introduces something very similar to FPC, "{$pointermath on}". This actually makes Delphi behave quite close to what FPC does in this regard. Our "castleconf.inc" (used in all CGE units) defines it now. See https://docwiki.embarcadero.com/RADStudio/Sydney/en/Pointer_Math_(Delphi) .
+Note: Later Delphi actually introduces something very similar to FPC, `{$pointermath on}`. This actually makes Delphi behave quite close to what FPC does in this regard and it's a good idea IMHO. Our `castleconf.inc` (used in all CGE units) defines it now, I recommend you use it also in your applications where it makes sense. See https://docwiki.embarcadero.com/RADStudio/Sydney/en/Pointer_Math_(Delphi) .
 
 === Default String is ShortString in ObjFpc mode, you probably want to change it to AnsiString
 
@@ -289,16 +289,22 @@ Finally, a small difference that is actually a small annoyance of ObjFPC mode. I
 {$mode objfpc}{$H+}
 ```
 
-at the beginning of your sources, to use modern Object Pascal string. Almost never you want to deal with `ShortString` and it's shortcomings in modern code.
+at the beginning of your sources, to use modern Object Pascal string. 
 
-OTOH, `{$mode delphi}` automatically uses AnsiString by default. So simply using
+Do not do this, as almost never you want to deal with `ShortString` and it's shortcomings in modern code:
+
+```delphi
+{$mode objfpc} // you probably don't want do this, you probably want to add {$H+} as above
+```
+
+In contrast, `{$mode delphi}` automatically changes `string` to be alias to modern `AnsiString` by default. So simply using
 
 ```delphi
 {$mode delphi}
 ```
 
-is enough. You can of course use `{$mode delphi}{$H+}`, but then the `{$H+}` is just superfluous.
+is enough. You can of course also use `{$mode delphi}{$H+}`, but then the `{$H+}` is just superfluous.
 
-ObjFPC behaves like this for backward compatibility. There were discussions about changing this default (and changing default FPC mode), but (so far) the backward compatibility argument wins.
+ObjFPC behaves like this (doesn't imply string=AnsiString) for backward compatibility. There were discussions about changing this default (and changing default FPC mode), but (so far) the backward compatibility argument wins.
 
-Note that *actual Delphi, recent versions* does something different nowadays: default `String` is `UnicodeString`, not `ShortString`, not `AnsiString`. In CGE, we deal with it by adjusting to both compilers defaults: [Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi. Only if writing to stream, explicitly use 8-bit AnsiString (in usual case, when you write UTF-8).](https://castle-engine.io/coding_conventions#strings_unicode)
+Note that *actual Delphi, recent versions* does something even different nowadays: default `String` is `UnicodeString`, not `ShortString`, not `AnsiString`. In CGE, we deal with it by adjusting to both compilers defaults: [Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi](https://castle-engine.io/coding_conventions#strings_unicode) .

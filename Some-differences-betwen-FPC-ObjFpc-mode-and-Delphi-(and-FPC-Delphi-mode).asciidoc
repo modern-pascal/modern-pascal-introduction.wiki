@@ -64,6 +64,8 @@ Why this difference?
 
 - From what I know, the advantage of "Delphi syntax" is just brevity. You can forget about `@`, and *most* expressions are obvious to the compiler, i.e. it can tell when you want to call a function, and when to take a function address.
 
+See our test https://github.com/michaliskambi/modern-pascal-introduction/blob/master/code-samples/delphi_and_fpc_differences/compare_function_pointers.dpr for some constructions that look really weird in Delphi/FPC Delphi mode, IMHO, because of Delphi decision to omit `@`. But it is also true that in "real, practical code" you don't bump into these cases so often.
+
 What to do in your code?
 
 1. In CGE code and examples, we decided to just "live with it" and write `{$ifdef FPC}@{$endif}` everywhere needed. We like the extra clarity that comes from FPC ObjFpc requiring `@`. Also, many FPC / Lazarus users are most used to ObjFpc mode, since it's the default mode set up in new Lazarus projects, so we abide to it. So we write

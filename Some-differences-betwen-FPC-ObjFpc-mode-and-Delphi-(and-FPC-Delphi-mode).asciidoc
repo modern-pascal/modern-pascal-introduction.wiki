@@ -307,4 +307,4 @@ is enough. You can of course also use `{$mode delphi}{$H+}`, but then the `{$H+}
 
 ObjFPC behaves like this (doesn't imply string=AnsiString) for backward compatibility. There were discussions about changing this default (and changing default FPC mode), but (so far) the backward compatibility argument wins.
 
-Note that *actual Delphi, recent versions* does something even different nowadays: default `String` is `UnicodeString`, not `ShortString`, not `AnsiString`. In CGE, we deal with it by adjusting to both compilers defaults: [Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi](https://castle-engine.io/coding_conventions#strings_unicode) .
+Note that *actual Delphi, recent versions* does something even different nowadays: default `String` is `UnicodeString`, not `ShortString`, not `AnsiString`. In CGE, we deal with it by adjusting to both compilers defaults: https://castle-engine.io/coding_conventions#strings_unicode[Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi].

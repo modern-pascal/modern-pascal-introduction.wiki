@@ -308,3 +308,29 @@ is enough. You can of course also use `{$mode delphi}{$H+}`, but then the `{$H+}
 ObjFPC behaves like this (doesn't imply string=AnsiString) for backward compatibility. There were discussions about changing this default (and changing default FPC mode), but (so far) the backward compatibility argument wins.
 
 Note that *actual Delphi, recent versions* does something even different nowadays: default `String` is `UnicodeString`, not `ShortString`, not `AnsiString`. In CGE, we deal with it by adjusting to both compilers defaults: https://castle-engine.io/coding_conventions#strings_unicode[Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi].
+
+=== Generics
+
+In Fpc ObjFpc, you must use `generic` and `specialization` keywords, which you can omit in Delphi (or FPC Delphi mode).
+
+Examples:
+
+```delphi
+type
+  generic TMyCalculator<T> = class
+    Value: T;
+    procedure Add(const A: T);
+  end;
+
+  TMyFloatCalculator = specialize TMyCalculator<Single>;
+```
+
+(source: https://github.com/michaliskambi/modern-pascal-introduction/blob/master/code-samples/generics.lpr )
+
+In Delphi, or FPC Delphi mode, you just remove these keywords. Or surround them in `{$ifdef FPC_OBJFPC}...{$endif}`. In Castle Game Engine, we surround them in `{$ifdef FPC}...{$endif}`, to simplify and rely on assumption "when the engine is compiled by FPC, it is always in ObjFpc mode".
+
+Moreover, the FPC implementation (in both ObjFpc and Delphi modes) is, right now, a little less strict than Delphi implementation when it comes to checking type-correctness of generics. That is, 
+
+- FPC will check 100% correctness at _specialization_ and will allow to define some generics that may, or may not, be correct. 
+
+- Delphi is more strict in this regard, more checks are performed already at generic definition. Using https://docwiki.embarcadero.com/RADStudio/Sydney/en/Constraints_in_Generics[generic constraints] is more often necessary in Delphi.

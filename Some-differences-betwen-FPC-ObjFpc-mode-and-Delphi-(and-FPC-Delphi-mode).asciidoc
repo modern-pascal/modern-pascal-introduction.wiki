@@ -150,9 +150,9 @@ and assignment of actual function to X explicitly uses @ operator on the right s
 X := @MyFunction;
 ```
 
-=== Method parameter name cannot conflict with class field, in ObjFpc mode
+=== In ObjFpc it is not allowed to have field/variable/parameter names that would conflict, also between descendants and ancestors
 
-This one breaks the usual scoping rules for Pascal, but it does so with a good purpose, protecting you from common errors. Imagine:
+This rule breaks the usual scoping rules for Pascal (_"conflicts are allowed when they are in different namespaces, and the local-most namespace wins"_), but it does so with a good purpose, protecting you from certain errors. Imagine this code:
 
 ```delphi
 TMyClass = class
@@ -170,7 +170,22 @@ begin
 end;
 ```
 
-This is however dangerous: if you change Foo declaration to `Foo(Y: Integer)`, the implementation will still be compiled... but it will do something totally different, probably very errorneouus, since you now change the object field. To prevent this, ObjFpc disallows this: parameter names must have different names than fields/methods/properties of the class. `TMyClass` above will simply not compile in ObjFPC mode, you have to change parameter name to something like AX, and you will probably remember to use AX inside Foo implementation. If you ever change Foo declaration, you will most likely get a compilation error until you correct all occurrences of AX.
+This is however dangerous: if you change Foo declaration to `Foo(Y: Integer)`, the implementation will still be compiled... but it will do something totally different, probably wrong, since you now change the object field. To prevent this, ObjFpc disallows this: parameter names must have different names than fields/methods/properties of the class. `TMyClass` above will simply not compile in ObjFPC mode, you have to change parameter name to something like AX, and you will probably remember to use AX inside Foo implementation. If you ever change Foo declaration, you will most likely get a compilation error until you correct all occurrences of AX.
+
+This rule also goes for local variables. E.g.
+
+```delphi
+procedure TMyClass.Foo;
+var
+  X: Integer
+begin
+...
+end;
+```
+
+is not allowed.
+
+It also applies to descendants of `TMyClass`, in `TMyClassDescendant` you also cannot now declare `X` (fields, local variables etc.)
 
 === Treating pointers like arrays, without using ^ (dereferencing)
 

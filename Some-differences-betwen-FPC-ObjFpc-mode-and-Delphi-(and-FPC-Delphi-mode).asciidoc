@@ -349,3 +349,4 @@ Moreover, the FPC implementation (in both ObjFpc and Delphi modes) is, right now
 - FPC will check 100% correctness at _specialization_ and will allow to define some generics that may, or may not, be correct. 
 
 - Delphi is more strict in this regard, more checks are performed already at generic definition. Using https://docwiki.embarcadero.com/RADStudio/Sydney/en/Constraints_in_Generics[generic constraints] is more often necessary in Delphi.
+

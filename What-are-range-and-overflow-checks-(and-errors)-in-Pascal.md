@@ -36,7 +36,7 @@ Overflow and range check errors are, to put it simply, bugs.
 
     In the discussion below, I talk about *overflow errors* to mean all the errors when the calculated result doesn't fit in your ordinal range (regardless if it's Int64, Integer or Byte, and regardless if it's reported under `{$Q+}` or `{$R+}`).
 
-Both these errors are detected in *debug mode* (e.g. in [Castle Game Engine build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool) debug mode, or default [Lazarus](http://www.lazarus-ide.org/) debug mode), and cause an exception then. But this detection takes time (quite significant in some cases, e.g. [CGE ray-tracer is 1.9 x slower in debug mode](https://castle-engine.sourceforge.io/manual_optimization.php#section_release_mode)). So these checks are turned off in *release mode*. In release mode we simply assume you will not make these errors.
+Both these errors are detected in *debug mode* (e.g. in [Castle Game Engine build tool](https://castle-engine.io/build_tool) debug mode, or default [Lazarus](http://www.lazarus-ide.org/) debug mode), and cause an exception then. But this detection takes time (quite significant in some cases, e.g. [CGE ray-tracer is 1.9 x slower in debug mode](https://castle-engine.sourceforge.io/manual_optimization.php#section_release_mode)). So these checks are turned off in *release mode*. In release mode we simply assume you will not make these errors.
 
 What will actually *happen* if these errors occur in release mode?
 

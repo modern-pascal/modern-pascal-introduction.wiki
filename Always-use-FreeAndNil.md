@@ -31,6 +31,7 @@ end;
 For starters, you can think it's implemented like this:
 
 ```delphi
+// This is not a real implementation of FreeAndNil! It's a simplification, see below.
 procedure FreeAndNil(var A: TObject);
 begin
   if A <> nil then
@@ -39,19 +40,11 @@ begin
     A := nil;
   end;
 end;
-// above is not a real implementation -- see notes below
 ```
 
 We advise to always use `FreeAndNil`.
 
-Beware that above `FreeAndNil` implementation is a simplification, not a real thing. Read notes below for details.
-
 Notes:
-
-- The above "sample implementation of `FreeAndNil`" is not real, we only show it to illustrate what happens. 
-
-    - It actually has to be implemented differently, to allow any `TObject` descendant for the `A` parameter, not only exactly `TObject`, as would be required by `var A: TObject`. 
-    - FPC seems to do it a bit differently than Delphi. FPC allows any type, actually, so it's untyped parameter, `FreeAndNil(var A)`. Delphi seems to employ special compiler logic to make `FreeAndNil` correct and only allow `TObject`.
 
 - Using `FreeAndNil` is naturally not a guarantee that all references to this object are `nil`ed (for this you need to use free notification, https://castle-engine.io/modern_pascal#_free_notification ) but it's at least a bit better (at least that one reference it set to `nil`).
 
@@ -72,6 +65,11 @@ Notes:
     ```
 
 - The extra work done by `FreeAndNil` shall never impact your speed in practice (both CGE and your user code do thousands of things that affect speed more than additional setting of pointer-sized variable to zero :) ).
+
+- The real implementation of `FreeAndNil` in compilers has to treat the parameter differently.
+
+    - It has to be done differently, to allow any `TObject` descendant for the `A` parameter, not only exactly `TObject`, as would be required by `var A: TObject`. 
+    - FPC seems to do it a bit differently than Delphi. FPC allows any type, actually, so it's untyped parameter, `FreeAndNil(var A)`. Delphi seems to employ special compiler logic to make `FreeAndNil` correct and only allow `TObject`.
 
 ## But my variable Obj is always a valid pointer, my code already assumes it, why would I bother setting it to nil?
 

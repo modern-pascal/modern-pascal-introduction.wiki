@@ -16,7 +16,7 @@ Note that `Obj.Free` doesn't set `Obj` to `nil`. It cannot -- it doesn't even ha
 
 `Free` implementation is just doing
 
-```
+```delphi
 procedure TObject.Free;
 begin
   if Self <> nil then
@@ -28,13 +28,48 @@ end;
 
 `FreeAndNil(Obj)` calls the destructor, only if `Obj` is not `nil`, and moreover it makes sure the `Obj` is set to `nil`.
 
-I advise to always use `FreeAndNil`.
+For starters, you can think it's implemented like this:
+
+```delphi
+procedure FreeAndNil(var A: TObject);
+begin
+  if A <> nil then
+  begin
+    A.Destroy;
+    A := nil;
+  end;
+end;
+// above is not a real implementation -- see notes below
+```
+
+We advise to always use `FreeAndNil`.
+
+Beware that above `FreeAndNil` implementation is a simplification, not a real thing. Read notes below for details.
 
 Notes:
 
+- The above "sample implementation of `FreeAndNil`" is not real, we only show it to illustrate what happens. 
+
+    - It actually has to be implemented differently, to allow any `TObject` descendant for the `A` parameter, not only exactly `TObject`, as would be required by `var A: TObject`. 
+    - FPC seems to do it a bit differently than Delphi. FPC allows any type, actually, so it's untyped parameter, `FreeAndNil(var A)`. Delphi seems to employ special compiler logic to make `FreeAndNil` correct and only allow `TObject`.
+
 - Using `FreeAndNil` is naturally not a guarantee that all references to this object are `nil`ed (for this you need to use free notification, https://castle-engine.io/modern_pascal#_free_notification ) but it's at least a bit better (at least that one reference it set to `nil`).
 
-- `FreeAndNil` also does a trick to set variable to `nil` *before* calling the destructor (for this, it saves the reference to a local variable before niling the variable) which is beneficial in some edge-cases (it means the variable is `nil` already in the middle of the destructor, which is a bit safer and matters in case things get complicated with callbacks or virtual methods that could look at that variable).
+- `FreeAndNil` also does a trick to set variable to `nil` *before* calling the destructor (for this, it saves the reference to a local variable before niling the variable) which is beneficial in some edge-cases (it means the variable is `nil` already in the middle of the destructor, which is a bit safer and matters in case things get complicated with callbacks or virtual methods that could look at that variable). This is another reason why our above code snippet was only "over-simplification for illustration". It's actually sthg like:
+
+    ```delphi
+    procedure FreeAndNil(var A: TObject);
+    var
+      Tmp: TObject;
+    begin
+      if A <> nil then
+      begin
+        Tmp := A;
+        A := nil;  
+        Tmp.Destroy;
+      end;
+    end;
+    ```
 
 - The extra work done by `FreeAndNil` shall never impact your speed in practice (both CGE and your user code do thousands of things that affect speed more than additional setting of pointer-sized variable to zero :) ).
 

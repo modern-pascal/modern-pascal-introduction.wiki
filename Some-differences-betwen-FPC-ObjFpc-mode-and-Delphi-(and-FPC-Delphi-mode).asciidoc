@@ -326,7 +326,7 @@ Note that *actual Delphi, recent versions* does something even different nowaday
 
 === Generics
 
-In Fpc ObjFpc, you must use `generic` and `specialization` keywords, which you can omit in Delphi (or FPC Delphi mode).
+In Fpc ObjFpc, you must use `generic` and `specialize` keywords, which you can omit in Delphi (or FPC Delphi mode).
 
 Examples:
 
